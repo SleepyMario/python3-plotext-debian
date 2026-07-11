@@ -1,0 +1,22 @@
+Source: plotext
+Section: python
+Priority: optional
+Maintainer: Ashwin <ashwin@users.noreply.github.com>
+Build-Depends: debhelper-compat (= 13),
+               dh-sequence-python3,
+               pybuild-plugin-pyproject,
+               python3-all,
+               python3-setuptools,
+               python3-wheel
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+Homepage: https://github.com/piccolomo/plotext
+
+Package: python3-plotext
+Architecture: all
+Depends: ${misc:Depends},
+         ${python3:Depends}
+Description: terminal plotting library for Python 3
+ plotext renders plots directly in a terminal. It provides a Python interface
+ and the plotext command-line program without mandatory third-party runtime
+ dependencies.

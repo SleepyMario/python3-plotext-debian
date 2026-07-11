@@ -1,0 +1,158 @@
+.TH PLOTEXT 1 "July 2026" "plotext 5.3.2" "User Commands"
+.SH NAME
+plotext \- plot data directly in a terminal
+.SH SYNOPSIS
+.B plotext
+.RI [ \-h ]
+.RI { scatter | plot | plotter | bar | hist | image | gif | video | youtube }
+.RI [ options ]
+.SH DESCRIPTION
+.B plotext
+renders plots, images, GIFs, and video in a terminal.
+The
+.BR scatter ,
+.BR plot ,
+.BR plotter ,
+.BR bar ,
+and
+.B hist
+commands read a data table from a file or standard input.
+Run
+.B plotext COMMAND \-\-help
+for the complete option list for a command.
+.SH COMMANDS
+.TP
+.B scatter
+Plot data points.
+.TP
+.B plot
+Plot lines between consecutive data points.
+.TP
+.B plotter
+Plot both data points and connecting lines.
+.TP
+.B bar
+Draw a bar plot.
+.TP
+.B hist
+Draw a histogram.
+.TP
+.BR image , " " gif , " " video
+Display an image, GIF, or video from a path.
+.TP
+.B youtube
+Play a YouTube video from a URL.
+.SH PRINCIPAL OPTIONS
+.TP
+.BR \-h , " " \-\-help
+Show help and exit.  This option is also accepted after a command.
+.TP
+.BR \-p " " FILE , " " \-\-path " " FILE
+Read input from
+.IR FILE .
+If omitted, read from standard input.
+Accepted by every command except
+.BR youtube .
+.TP
+.BR \-r " " N , " " \-\-first-row " " N
+Start at zero-based input row
+.IR N .
+.TP
+.BR \-xcol " " COLUMN , " " \-\-xcolumn " " COLUMN
+Use the specified one-based column as x data.
+The default is to generate x values.
+.TP
+.BR \-ycols " " COLUMNS , " " \-\-ycolumns " " COLUMNS
+Use one or more one-based columns as y data; the default is all columns
+other than the x column.
+.TP
+.BR \-d " " DELIMITER , " " \-\-delimiter " " DELIMITER
+Set the input column delimiter.  The default is whitespace.
+.TP
+.BR \-l " " LINES , " " \-\-lines " " LINES
+Set the number of input lines plotted per iteration; the default is 1000.
+.TP
+.BR \-m " " MARKER , " " \-\-marker " " MARKER
+Set the data-point character or marker code.
+.TP
+.BR \-c " " COLOR , " " \-\-color " " COLOR
+Set the data-point color.
+.TP
+.BR \-t " " TITLE , " " \-\-title " " TITLE
+Set the plot title.
+.TP
+.BR \-xl " " LABEL , " " \-\-xlabel " " LABEL
+Set the x-axis label.
+.TP
+.BR \-yl " " LABEL , " " \-\-ylabel " " LABEL
+Set the y-axis label.
+.TP
+.BR \-g " " BOOL , " " \-\-grid " " BOOL
+Enable or disable grid lines; BOOL is
+.B True
+or
+.BR False .
+.TP
+.BR \-clt " " BOOL , " " \-\-clear_terminal " " BOOL
+Select whether to clear the terminal before plotting.
+.TP
+.BR \-s " " SECONDS , " " \-\-sleep " " SECONDS
+Sleep after plotting to reduce flicker; the default is zero.
+.PP
+.B bar
+and
+.B hist
+also accept
+.BR \-o / \-\-orientation
+(
+.B v
+or
+.BR h )
+and
+.BR \-f / \-\-fill
+(
+.B True
+or
+.BR False ).
+.B bar
+accepts
+.BR \-w / \-\-width ;
+.B hist
+accepts
+.BR \-b / \-\-bins .
+.B video
+accepts
+.BR \-fy / \-\-from_youtube .
+.B youtube
+accepts
+.BR \-u / \-\-url .
+.SH EXAMPLES
+Plot the first and second columns of a whitespace-separated file:
+.PP
+.RS
+.EX
+plotext plot \-p data.txt \-xcol 1 \-ycols 2
+.EE
+.RE
+.PP
+Draw a histogram from standard input:
+.PP
+.RS
+.EX
+printf '1\en2\en2\en3\en' | plotext hist \-b 3
+.EE
+.RE
+.SH EXIT STATUS
+Returns 0 after successful operation or when displaying help.
+Returns a nonzero status for invalid arguments or if plotting fails.
+.SH PYTHON MODULE
+The command is the console entry point for
+.BR plotext.plotext_cli:main .
+.B python3 \-m plotext
+invokes the same command-line interface.
+The
+.B plotext
+Python module also provides the library API for constructing terminal plots
+from Python programs.
+.SH HOMEPAGE
+https://github.com/piccolomo/plotext

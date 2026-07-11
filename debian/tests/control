@@ -1,0 +1,3 @@
+Tests: installed-package
+Depends: @
+Restrictions: superficial

@@ -1,0 +1,30 @@
+#!/bin/sh
+set -eu
+
+tmpdir=$(mktemp -d)
+trap 'rm -rf "$tmpdir"' EXIT HUP INT TERM
+export HOME="$tmpdir/home"
+export XDG_CONFIG_HOME="$tmpdir/config"
+export XDG_DATA_HOME="$tmpdir/data"
+mkdir -p "$HOME" "$XDG_CONFIG_HOME" "$XDG_DATA_HOME"
+cd "$tmpdir"
+
+module_path=$(python3 -c 'import plotext; print(plotext.__file__)')
+case "$module_path" in
+  /usr/lib/python3/dist-packages/*) ;;
+  *) echo "plotext was not imported from the Debian path: $module_path" >&2; exit 1 ;;
+esac
+
+python3 -c 'import plotext; print(plotext.__version__)' | grep -qx '5.3.2'
+output=$(python3 - <<'PY'
+import plotext as plt
+plt.plotsize(30, 10)
+plt.scatter([0, 1], [72.5, 73.0])
+print(plt.build())
+PY
+)
+test -n "$output"
+printf '%s\n' "$output" | grep -q '[^[:space:]]'
+test ! -e "$tmpdir/.plotext"
+test ! -e "$tmpdir/config/plotext"
+test ! -e "$tmpdir/data/plotext"

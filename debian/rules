@@ -1,0 +1,14 @@
+#!/usr/bin/make -f
+
+export HOME = $(CURDIR)/debian/tmp-home
+export XDG_CONFIG_HOME = $(CURDIR)/debian/tmp-xdg-config
+export XDG_DATA_HOME = $(CURDIR)/debian/tmp-xdg-data
+export PYBUILD_SYSTEM = pyproject
+
+%:
+	dh $@ --buildsystem=pybuild
+
+override_dh_auto_test:
+	# Upstream 5.3.2 sdist contains no test suite. The installed-package
+	# autopkgtest exercises import, version lookup, and noninteractive rendering.
+	:
